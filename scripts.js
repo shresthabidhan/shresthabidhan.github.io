@@ -33,16 +33,28 @@ function filterProjects(category) {
 }
 
 // Form Validation
-document.getElementById('contactForm').addEventListener('submit', (e) => {
-  const email = document.getElementById('email');
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  
-  if (!emailRegex.test(email.value)) {
-    e.preventDefault();
-    alert('Please enter a valid email address');
-    email.focus();
-  }
-});
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email');
+    const message = document.getElementById('message').value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email.value)) {
+      alert('Please enter a valid email address');
+      email.focus();
+      return;
+    }
+
+    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+    const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email.value}`);
+    window.location.href = `mailto:contact@bidhan-shrestha.com.np?subject=${subject}&body=${body}`;
+  });
+}
 
 
 
